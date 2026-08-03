@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 780" role="img" aria-label="LawRight poster artwork">
+  <!-- Self-generated poster artwork: legal / column & arch theme -->
+  <defs>
+    <pattern id="law-lines" width="10" height="10" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="10" x2="10" y2="0" stroke="#101010" stroke-width="1" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <rect width="620" height="780" fill="#f1efe8"/>
+  <rect x="24" y="24" width="572" height="732" fill="none" stroke="#101010" stroke-width="2"/>
+
+  <!-- arch hall -->
+  <g fill="none" stroke="#101010" stroke-width="8">
+    <path d="M100 640 V 340 A 60 60 0 0 1 220 340 V 640"/>
+    <path d="M250 640 V 340 A 60 60 0 0 1 370 340 V 640"/>
+    <path d="M400 640 V 340 A 60 60 0 0 1 520 340 V 640"/>
+  </g>
+
+  <!-- hatched arch fill -->
+  <path d="M250 640 V 340 A 60 60 0 0 1 370 340 V 640 Z" fill="url(#law-lines)"/>
+
+  <!-- pediment -->
+  <path d="M80 300 L310 180 L540 300" fill="none" stroke="#101010" stroke-width="8"/>
+  <line x1="80" y1="640" x2="540" y2="640" stroke="#101010" stroke-width="10"/>
+
+  <!-- accent sun in center arch -->
+  <circle cx="310" cy="440" r="42" fill="#ff4d00"/>
+
+  <!-- scales abstract -->
+  <g stroke="#101010" stroke-width="5" fill="none">
+    <line x1="310" y1="180" x2="310" y2="120"/>
+    <line x1="250" y1="140" x2="370" y2="140"/>
+    <path d="M250 140 l-20 40 a24 24 0 0 0 40 0 z"/>
+    <path d="M370 140 l-20 40 a24 24 0 0 0 40 0 z"/>
+  </g>
+
+  <!-- type -->
+  <text x="60" y="712" font-family="Arial Black, Arial, sans-serif" font-size="44" font-weight="900" fill="#101010" letter-spacing="2">LAWRIGHT — REVAMP</text>
+  <text x="60" y="86" font-family="Courier New, monospace" font-size="16" fill="#101010" letter-spacing="4">N°02 / UI-UX REDESIGN</text>
+  <text x="440" y="86" font-family="Courier New, monospace" font-size="16" fill="#101010" letter-spacing="4">AUS · 2025</text>
+</svg>

@@ -1,0 +1,11 @@
+# Local working files — not part of the published site
+Current/
+references/
+instruction.md
+New folder/
+New Text Document.txt
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

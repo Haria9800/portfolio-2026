@@ -1,0 +1,62 @@
+/* ==========================================================================
+   MOTION — keyframes + reveal initial states.
+   GSAP owns scroll choreography; CSS owns ambient loops.
+   ========================================================================== */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(5px); }
+}
+
+/* Reveal states apply ONLY when JS runs and motion is allowed,
+   so no-JS / reduced-motion visitors always see full content. */
+html.js:not(.reduced-motion) [data-reveal] {
+  opacity: 0;
+}
+html.js:not(.reduced-motion) .hero-name .ltr {
+  transform: translateY(115%);
+}
+html.js:not(.reduced-motion) [data-hero-fade] {
+  opacity: 0;
+}
+
+/* ---------- Reduced motion: stop every loop ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track,
+  .hero-status::before,
+  .hero-scroll .arrow {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+html.reduced-motion .marquee-track,
+html.reduced-motion .hero-status::before,
+html.reduced-motion .hero-scroll .arrow {
+  animation: none !important;
+}
+
+/* Without the pinned horizontal effect (reduced motion or script failure)
+   the work gallery must stack vertically or it would be unreachable */
+html.reduced-motion .work-track {
+  flex-direction: column;
+}
+html.reduced-motion .panel,
+html.reduced-motion .panel--end {
+  width: 100%;
+}
+html.reduced-motion .work-counter {
+  display: none;
+}

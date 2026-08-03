@@ -1,0 +1,73 @@
+/* ==========================================================================
+   THEME — design tokens + light/dark system.
+   Monochrome editorial palette: bone white ⇄ near black, one orange accent.
+   Toggle sets data-theme="dark" on <html>; tokens swap, everything follows.
+   ========================================================================== */
+
+:root {
+  /* ---------- Light (default) ---------- */
+  --bg:        #f2f0ea;                    /* bone white */
+  --bg-2:      #e9e6de;                    /* soft panel */
+  --ink:       #101010;                    /* primary text */
+  --ink-2:     rgba(16, 16, 16, 0.62);     /* secondary text */
+  --ink-3:     rgba(16, 16, 16, 0.38);     /* tertiary / meta */
+  --line:      rgba(16, 16, 16, 0.14);     /* hairlines */
+  --line-hard: rgba(16, 16, 16, 0.85);     /* solid rules */
+  --accent:    #ff4d00;                    /* single orange accent */
+  --paper:     #f1efe8;                    /* poster frames (fixed) */
+  --invert-bg: #101010;                    /* fill for invert-hover rows */
+  --invert-ink:#f2f0ea;
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Anton', 'Arial Black', sans-serif;        /* huge condensed */
+  --font-serif:   'Instrument Serif', Georgia, serif;        /* italic accents */
+  --font-body:    'Switzer', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'Courier New', monospace;                  /* raw meta text */
+
+  --fs-giant: clamp(4.2rem, 15.5vw, 15rem);   /* hero name */
+  --fs-huge:  clamp(2.6rem, 7vw, 6.5rem);     /* section titles */
+  --fs-big:   clamp(1.6rem, 3.6vw, 3rem);     /* statement text, row titles */
+  --fs-body:  1.02rem;
+  --fs-sm:    0.875rem;
+  --fs-meta:  0.72rem;                        /* mono uppercase meta */
+
+  /* ---------- Layout ---------- */
+  --gutter:      clamp(1.25rem, 4.5vw, 4rem);
+  --section-gap: clamp(6rem, 14vh, 11rem);
+  --nav-h:       72px;
+
+  /* ---------- Motion ---------- */
+  --ease:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.83, 0, 0.17, 1);
+  --fast:    0.25s;
+  --med:     0.55s;
+  --slow:    1s;
+
+  /* ---------- Z ---------- */
+  --z-nav:    900;
+  --z-menu:   850;
+  --z-loader: 9000;
+  --z-cursor: 9999;
+}
+
+/* ---------- Dark ---------- */
+[data-theme="dark"] {
+  --bg:        #0d0d0c;
+  --bg-2:      #151513;
+  --ink:       #f1efe8;
+  --ink-2:     rgba(241, 239, 232, 0.62);
+  --ink-3:     rgba(241, 239, 232, 0.38);
+  --line:      rgba(241, 239, 232, 0.16);
+  --line-hard: rgba(241, 239, 232, 0.9);
+  --invert-bg: #f1efe8;
+  --invert-ink:#0d0d0c;
+  /* --accent and --paper stay fixed on purpose */
+}
+
+/* Smooth color swap when the theme flips (class added only during toggle
+   so page load never animates colors) */
+html.theme-anim body,
+html.theme-anim body * {
+  transition: background-color 0.5s ease, color 0.5s ease,
+              border-color 0.5s ease, fill 0.5s ease, stroke 0.5s ease !important;
+}
